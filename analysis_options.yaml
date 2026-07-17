@@ -1,0 +1,6 @@
+include: package:flutter_lints/flutter.yaml
+
+linter:
+  rules:
+    # Add or disable rules here, e.g.:
+    # avoid_print: false
