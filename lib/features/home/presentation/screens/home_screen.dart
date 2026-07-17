@@ -30,25 +30,13 @@ class _HomeScreenState extends State<HomeScreen> {
     ProfileScreen(),
   ];
 
-  static const List<String> _tabTitles = [
-    'FreshKart',
-    'Categories',
-    'Cart',
-    'Orders',
-    'Profile',
-  ];
-
   bool get _isHomeTab => _currentIndex == 0;
-
-  /// Tabs whose screen brings its own PageScaffold (and app bar).
-  bool get _tabHasOwnScaffold =>
-      _currentIndex == 1 || _currentIndex == 2 || _currentIndex == 4;
 
   @override
   Widget build(BuildContext context) {
+    // Every non-home tab brings its own PageScaffold (and app bar).
     return PageScaffold(
       appBar: _isHomeTab ? const HomeAppBar() : null,
-      title: _isHomeTab || _tabHasOwnScaffold ? null : _tabTitles[_currentIndex],
       body: _tabs[_currentIndex],
       floatingActionButton: _isHomeTab
           ? FloatingCartButton(

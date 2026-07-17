@@ -50,9 +50,12 @@ void main() {
     expect(find.text('My Cart'), findsOneWidget);
     expect(find.text('Cart'), findsOneWidget);
 
+    // Orders brings its own scaffold titled "My Orders".
     await tester.tap(find.text('Orders').first);
-    await tester.pump();
-    expect(find.text('Orders'), findsNWidgets(3));
+    await tester.pump(const Duration(milliseconds: 800));
+    await tester.pump(const Duration(milliseconds: 800));
+    expect(find.text('My Orders'), findsOneWidget);
+    expect(find.text('Orders'), findsOneWidget);
 
     // Profile brings its own scaffold: nav label + its app bar title.
     await tester.tap(find.text('Profile').first);

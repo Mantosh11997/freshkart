@@ -7,6 +7,8 @@ import '../../features/auth/presentation/screens/register_screen.dart';
 import '../../features/checkout/presentation/screens/checkout_screen.dart';
 import '../../features/checkout/presentation/screens/order_success_screen.dart';
 import '../../features/home/data/dummy_data.dart';
+import '../../features/orders/data/dummy_orders.dart';
+import '../../features/orders/presentation/screens/order_details_screen.dart';
 import '../../features/home/presentation/screens/home_screen.dart';
 import '../../features/product_details/presentation/screens/product_details_screen.dart';
 import '../../features/splash/presentation/screens/splash_screen.dart';
@@ -51,6 +53,16 @@ class AppRouter {
         path: '/order-success',
         name: 'order-success',
         builder: (context, state) => const OrderSuccessScreen(),
+      ),
+      GoRoute(
+        path: '/order-details',
+        name: 'order-details',
+        builder: (context, state) {
+          final order = state.extra is OrderRecord
+              ? state.extra as OrderRecord
+              : DummyOrders.orders.first;
+          return OrderDetailsScreen(order: order);
+        },
       ),
       GoRoute(
         path: '/product-details',
