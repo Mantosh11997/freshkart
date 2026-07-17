@@ -54,9 +54,11 @@ void main() {
     await tester.pump();
     expect(find.text('Orders'), findsNWidgets(3));
 
+    // Profile brings its own scaffold: nav label + its app bar title.
     await tester.tap(find.text('Profile').first);
-    await tester.pump();
-    expect(find.text('Profile'), findsNWidgets(3));
+    await tester.pump(const Duration(milliseconds: 1000));
+    expect(find.text('Profile'), findsNWidgets(2));
+    expect(find.text('My Orders'), findsOneWidget);
 
     // Switching back to Home reloads the storefront.
     await tester.tap(find.text('Home'));
