@@ -4,6 +4,8 @@ import '../../features/auth/presentation/screens/forgot_password_screen.dart';
 import '../../features/auth/presentation/screens/login_screen.dart';
 import '../../features/auth/presentation/screens/otp_verification_screen.dart';
 import '../../features/auth/presentation/screens/register_screen.dart';
+import '../../features/checkout/presentation/screens/checkout_screen.dart';
+import '../../features/checkout/presentation/screens/order_success_screen.dart';
 import '../../features/home/data/dummy_data.dart';
 import '../../features/home/presentation/screens/home_screen.dart';
 import '../../features/product_details/presentation/screens/product_details_screen.dart';
@@ -39,6 +41,16 @@ class AppRouter {
         path: '/forgot-password',
         name: 'forgot-password',
         builder: (context, state) => const ForgotPasswordScreen(),
+      ),
+      GoRoute(
+        path: '/checkout',
+        name: 'checkout',
+        builder: (context, state) => const CheckoutScreen(),
+      ),
+      GoRoute(
+        path: '/order-success',
+        name: 'order-success',
+        builder: (context, state) => const OrderSuccessScreen(),
       ),
       GoRoute(
         path: '/product-details',

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/widgets/page_scaffold.dart';
@@ -134,9 +135,12 @@ class _CartScreenState extends State<CartScreen> {
                 child: Center(
                   child: ConstrainedBox(
                     constraints: BoxConstraints(maxWidth: maxWidth),
-                    child: const Padding(
-                      padding: EdgeInsets.fromLTRB(16, 12, 16, 12),
-                      child: CheckoutButton(total: DummyCart.total),
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+                      child: CheckoutButton(
+                        total: DummyCart.total,
+                        onPressed: () => context.push('/checkout'),
+                      ),
                     ),
                   ),
                 ),
