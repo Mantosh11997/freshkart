@@ -13,6 +13,9 @@ dependencies:
   cupertino_icons: ^1.0.8
   flutter_riverpod: ^3.3.2
   supabase_flutter: ^2.16.0
+  go_router: ^17.3.0
+  flutter_dotenv: ^6.0.1
+  google_fonts: ^8.2.0
 
 dev_dependencies:
   flutter_test:
@@ -22,6 +25,10 @@ dev_dependencies:
 flutter:
   uses-material-design: true
 
-  # To add assets, uncomment and list them:
-  # assets:
-  #   - assets/images/
+  assets:
+    - assets/images/
+    - assets/icons/
+    - assets/animations/
+    - assets/fonts/
+    - .env.development
+    - .env.production
