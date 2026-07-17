@@ -106,7 +106,7 @@ class ProfileScreen extends StatelessWidget {
                         ),
                         ProfileMenuItem(
                           icon: Icons.info_outline,
-                          label: 'About FreshKart',
+                          label: 'About Farm to Home',
                         ),
                         ProfileMenuItem(
                           icon: Icons.privacy_tip_outlined,
@@ -164,7 +164,7 @@ class ProfileScreen extends StatelessWidget {
                   const SizedBox(height: 4),
                   Center(
                     child: Text(
-                      'FreshKart v1.0.0',
+                      'Farm to Home v1.0.0',
                       style: Theme.of(context)
                           .textTheme
                           .bodySmall

@@ -47,10 +47,14 @@ class _SplashScreenState extends State<SplashScreen>
       body: Center(
         child: FadeTransition(
           opacity: _fadeAnimation,
-          child: const Icon(
-            Icons.shopping_basket,
-            size: 96,
-            color: AppColors.freshGreen,
+          child: Image.asset(
+            'assets/images/logo.png',
+            width: 220,
+            errorBuilder: (context, error, stackTrace) => const Icon(
+              Icons.shopping_basket,
+              size: 96,
+              color: AppColors.freshGreen,
+            ),
           ),
         ),
       ),

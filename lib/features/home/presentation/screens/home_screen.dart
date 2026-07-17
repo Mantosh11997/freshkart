@@ -11,7 +11,7 @@ import '../widgets/home_app_bar.dart';
 import '../widgets/home_tab_view.dart';
 
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key, this.title = 'FreshKart'});
+  const HomeScreen({super.key, this.title = 'Farm to Home'});
 
   final String title;
 

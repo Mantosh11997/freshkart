@@ -1,6 +1,6 @@
 {
-    "name": "freshkart",
-    "short_name": "freshkart",
+    "name": "Farm to Home",
+    "short_name": "Farm to Home",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
