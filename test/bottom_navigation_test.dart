@@ -32,12 +32,16 @@ void main() {
     // Home tab shows the storefront.
     expect(find.text('Fresh Today'), findsOneWidget);
 
-    // Each label appears three times after switching: nav bar label,
-    // app bar title, and the placeholder body text.
+    // Categories brings its own scaffold: nav label + its app bar title.
     await tester.tap(find.text('Categories'));
-    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 900));
+    await tester.pump(const Duration(milliseconds: 1000));
     expect(find.text('Fresh Today'), findsNothing);
-    expect(find.text('Categories'), findsNWidgets(3));
+    expect(find.text('Categories'), findsNWidgets(2));
+    expect(find.text('Browse by Category'), findsOneWidget);
+
+    // Other labels appear three times after switching: nav bar label,
+    // app bar title, and the placeholder body text.
 
     await tester.tap(find.text('Cart').first);
     await tester.pump();

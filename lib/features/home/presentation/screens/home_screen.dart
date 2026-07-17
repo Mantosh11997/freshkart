@@ -40,11 +40,14 @@ class _HomeScreenState extends State<HomeScreen> {
 
   bool get _isHomeTab => _currentIndex == 0;
 
+  /// Tabs whose screen brings its own PageScaffold (and app bar).
+  bool get _tabHasOwnScaffold => _currentIndex == 1;
+
   @override
   Widget build(BuildContext context) {
     return PageScaffold(
       appBar: _isHomeTab ? const HomeAppBar() : null,
-      title: _isHomeTab ? null : _tabTitles[_currentIndex],
+      title: _isHomeTab || _tabHasOwnScaffold ? null : _tabTitles[_currentIndex],
       body: _tabs[_currentIndex],
       floatingActionButton: _isHomeTab
           ? FloatingCartButton(

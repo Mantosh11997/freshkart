@@ -1,15 +1,21 @@
 import 'package:flutter/material.dart';
 
 class SectionTitle extends StatelessWidget {
-  const SectionTitle({super.key, required this.title, this.onSeeAll});
+  const SectionTitle({
+    super.key,
+    required this.title,
+    this.onSeeAll,
+    this.padding = const EdgeInsets.symmetric(horizontal: 16),
+  });
 
   final String title;
   final VoidCallback? onSeeAll;
+  final EdgeInsetsGeometry padding;
 
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16),
+      padding: padding,
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [

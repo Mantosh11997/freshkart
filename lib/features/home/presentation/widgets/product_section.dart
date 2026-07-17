@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/widgets/section_title.dart';
 import '../../data/dummy_data.dart';
 import 'product_card.dart';
-import 'section_title.dart';
 
 class ProductSection extends StatelessWidget {
   const ProductSection({
