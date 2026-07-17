@@ -12,7 +12,7 @@ class SupabaseService {
     try {
       await Supabase.initialize(
         url: EnvConfig.supabaseUrl,
-        anonKey: EnvConfig.supabaseAnonKey,
+        publishableKey: EnvConfig.supabaseAnonKey,
       );
       debugPrint('SupabaseService: connected to ${EnvConfig.supabaseUrl}');
     } catch (error) {
