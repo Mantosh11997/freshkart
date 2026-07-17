@@ -1,22 +1,10 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_colors.dart';
+import '../../data/dummy_cart.dart';
 
-class PriceSummaryCard extends StatelessWidget {
-  const PriceSummaryCard({
-    super.key,
-    required this.subtotal,
-    required this.discount,
-    required this.deliveryFee,
-    required this.platformFee,
-    required this.total,
-  });
-
-  final double subtotal;
-  final double discount;
-  final double deliveryFee;
-  final double platformFee;
-  final double total;
+class BillDetailsCard extends StatelessWidget {
+  const BillDetailsCard({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -35,12 +23,22 @@ class PriceSummaryCard extends StatelessWidget {
         ],
       ),
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _row(context, 'Subtotal', subtotal),
-          _row(context, 'Discount', -discount,
+          Text(
+            'Bill Details',
+            style: Theme.of(context)
+                .textTheme
+                .titleSmall
+                ?.copyWith(fontWeight: FontWeight.w700),
+          ),
+          const SizedBox(height: 10),
+          _row(context, 'Subtotal', DummyCart.subtotal),
+          _row(context, 'Discount', -DummyCart.discount,
               valueColor: AppColors.freshGreen),
-          _row(context, 'Delivery Fee', deliveryFee),
-          _row(context, 'Platform Fee', platformFee),
+          _row(context, 'Delivery Fee', DummyCart.deliveryFee),
+          _row(context, 'Platform Fee', DummyCart.platformFee),
+          _row(context, 'GST', DummyCart.gst),
           const Padding(
             padding: EdgeInsets.symmetric(vertical: 10),
             child: Divider(height: 1),
@@ -49,18 +47,18 @@ class PriceSummaryCard extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                'Total',
+                'Grand Total',
                 style: Theme.of(context)
                     .textTheme
                     .titleMedium
-                    ?.copyWith(fontWeight: FontWeight.w700),
+                    ?.copyWith(fontWeight: FontWeight.w800),
               ),
               Text(
-                '₹${total.toStringAsFixed(0)}',
+                '₹${DummyCart.total.toStringAsFixed(0)}',
                 style: Theme.of(context)
                     .textTheme
                     .titleMedium
-                    ?.copyWith(fontWeight: FontWeight.w700),
+                    ?.copyWith(fontWeight: FontWeight.w800),
               ),
             ],
           ),

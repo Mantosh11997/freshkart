@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_colors.dart';
 
-class DeliveryInfoCard extends StatelessWidget {
-  const DeliveryInfoCard({
+class EstimatedDeliveryCard extends StatelessWidget {
+  const EstimatedDeliveryCard({
     super.key,
-    this.eta = 'Delivery in 25–35 mins',
+    this.eta = 'Delivery in 15 minutes',
     this.address = 'Home • Sector 21',
   });
 
@@ -34,11 +34,11 @@ class DeliveryInfoCard extends StatelessWidget {
             width: 40,
             height: 40,
             decoration: BoxDecoration(
-              color: AppColors.freshGreen.withValues(alpha: 0.1),
+              color: AppColors.secondaryYellow.withValues(alpha: 0.15),
               borderRadius: BorderRadius.circular(12),
             ),
-            child: const Icon(Icons.timer_outlined,
-                size: 20, color: AppColors.freshGreen),
+            child: const Icon(Icons.bolt,
+                size: 20, color: AppColors.secondaryOrange),
           ),
           const SizedBox(width: 12),
           Expanded(

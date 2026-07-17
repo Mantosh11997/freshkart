@@ -34,5 +34,10 @@ class DummyCart {
   static const double discount = 30;
   static const double deliveryFee = 25;
   static const double platformFee = 5;
-  static const double total = subtotal - discount + deliveryFee + platformFee;
+  static const double gst = 8;
+  static const double total =
+      subtotal - discount + deliveryFee + platformFee + gst;
+
+  /// Coupon discount plus strikethrough price differences.
+  static const double totalSavings = 52;
 }

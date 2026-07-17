@@ -4,14 +4,15 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/widgets/page_scaffold.dart';
 import '../../data/dummy_cart.dart';
+import '../widgets/bill_details_card.dart';
 import '../widgets/cart_error.dart';
 import '../widgets/cart_item_card.dart';
-import '../widgets/checkout_button.dart';
 import '../widgets/coupon_card.dart';
-import '../widgets/delivery_info_card.dart';
+import '../widgets/delivery_savings_card.dart';
 import '../widgets/empty_cart.dart';
+import '../widgets/estimated_delivery_card.dart';
 import '../widgets/loading_cart.dart';
-import '../widgets/price_summary_card.dart';
+import '../widgets/sticky_checkout_bar.dart';
 
 enum _CartStatus { loading, ready, error }
 
@@ -102,49 +103,23 @@ class _CartScreenState extends State<CartScreen> {
                         const SizedBox(height: 12),
                       ],
                       const SizedBox(height: 4),
+                      const DeliverySavingsCard(
+                          savings: DummyCart.totalSavings),
+                      const SizedBox(height: 12),
                       const CouponCard(),
                       const SizedBox(height: 12),
-                      const DeliveryInfoCard(),
+                      const EstimatedDeliveryCard(),
                       const SizedBox(height: 12),
-                      const PriceSummaryCard(
-                        subtotal: DummyCart.subtotal,
-                        discount: DummyCart.discount,
-                        deliveryFee: DummyCart.deliveryFee,
-                        platformFee: DummyCart.platformFee,
-                        total: DummyCart.total,
-                      ),
+                      const BillDetailsCard(),
                     ],
                   ),
                 ),
               ),
             ),
-            // Sticky checkout bar.
-            Container(
-              decoration: BoxDecoration(
-                color: Theme.of(context).scaffoldBackgroundColor,
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.06),
-                    blurRadius: 12,
-                    offset: const Offset(0, -4),
-                  ),
-                ],
-              ),
-              child: SafeArea(
-                top: false,
-                child: Center(
-                  child: ConstrainedBox(
-                    constraints: BoxConstraints(maxWidth: maxWidth),
-                    child: Padding(
-                      padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
-                      child: CheckoutButton(
-                        total: DummyCart.total,
-                        onPressed: () => context.push('/checkout'),
-                      ),
-                    ),
-                  ),
-                ),
-              ),
+            StickyCheckoutBar(
+              total: DummyCart.total,
+              maxWidth: maxWidth,
+              onCheckout: () => context.push('/checkout'),
             ),
           ],
         );

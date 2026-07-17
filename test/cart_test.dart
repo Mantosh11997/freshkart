@@ -22,6 +22,19 @@ void main() {
     expect(find.text('My Cart'), findsOneWidget);
     expect(find.text('Broccoli'), findsOneWidget);
     expect(find.text('Proceed to Checkout'), findsOneWidget);
+    expect(find.text('₹219'), findsOneWidget); // sticky bar grand total
+  });
+
+  testWidgets('Cart shows savings banner and bill details with GST',
+      (tester) async {
+    await pumpCart(tester);
+
+    await tester.scrollUntilVisible(find.text('Bill Details'), 200,
+        scrollable: find.byType(Scrollable).first);
+
+    expect(find.text('You saved ₹52 on this order.'), findsOneWidget);
+    expect(find.text('GST'), findsOneWidget);
+    expect(find.text('Grand Total'), findsOneWidget);
   });
 
   testWidgets('Quantity selector updates its count', (tester) async {
