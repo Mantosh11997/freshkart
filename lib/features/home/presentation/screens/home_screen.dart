@@ -41,7 +41,7 @@ class _HomeScreenState extends State<HomeScreen> {
   bool get _isHomeTab => _currentIndex == 0;
 
   /// Tabs whose screen brings its own PageScaffold (and app bar).
-  bool get _tabHasOwnScaffold => _currentIndex == 1;
+  bool get _tabHasOwnScaffold => _currentIndex == 1 || _currentIndex == 2;
 
   @override
   Widget build(BuildContext context) {

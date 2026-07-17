@@ -43,9 +43,12 @@ void main() {
     // Other labels appear three times after switching: nav bar label,
     // app bar title, and the placeholder body text.
 
+    // Cart also brings its own scaffold titled "My Cart".
     await tester.tap(find.text('Cart').first);
-    await tester.pump();
-    expect(find.text('Cart'), findsNWidgets(3));
+    await tester.pump(const Duration(milliseconds: 800));
+    await tester.pump(const Duration(milliseconds: 800));
+    expect(find.text('My Cart'), findsOneWidget);
+    expect(find.text('Cart'), findsOneWidget);
 
     await tester.tap(find.text('Orders').first);
     await tester.pump();
