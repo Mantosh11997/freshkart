@@ -4,7 +4,9 @@ import '../../features/auth/presentation/screens/forgot_password_screen.dart';
 import '../../features/auth/presentation/screens/login_screen.dart';
 import '../../features/auth/presentation/screens/otp_verification_screen.dart';
 import '../../features/auth/presentation/screens/register_screen.dart';
+import '../../features/home/data/dummy_data.dart';
 import '../../features/home/presentation/screens/home_screen.dart';
+import '../../features/product_details/presentation/screens/product_details_screen.dart';
 import '../../features/splash/presentation/screens/splash_screen.dart';
 
 class AppRouter {
@@ -37,6 +39,16 @@ class AppRouter {
         path: '/forgot-password',
         name: 'forgot-password',
         builder: (context, state) => const ForgotPasswordScreen(),
+      ),
+      GoRoute(
+        path: '/product-details',
+        name: 'product-details',
+        builder: (context, state) {
+          final product = state.extra is Product
+              ? state.extra as Product
+              : DummyData.freshToday.first;
+          return ProductDetailsScreen(product: product);
+        },
       ),
       GoRoute(
         path: '/otp-verification',
